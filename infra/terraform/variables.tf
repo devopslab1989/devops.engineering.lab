@@ -15,3 +15,9 @@ variable "repo_id" {
   description = "Artifact Registry Docker repository ID"
   default     = "devops-lab-repo"
 }
+
+variable "domain_name" {
+  type        = string
+  default     = "arindamsengupta.com"
+  description = "Custom domain for the HTTPS Load Balancer"
+}
