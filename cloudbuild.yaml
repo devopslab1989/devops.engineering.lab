@@ -3,7 +3,7 @@ steps:
     args:
       - 'build'
       - '-t'
-      - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$COMMIT_SHA'
+      - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$_COMMIT_SHA'
       - '-t'
       - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:latest'
       - '.'
@@ -11,7 +11,7 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
-      - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$COMMIT_SHA'
+      - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$_COMMIT_SHA'
 
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
     entrypoint: 'gcloud'
@@ -19,11 +19,11 @@ steps:
       - 'run'
       - 'deploy'
       - 'devops-lab-web'
-      - '--image=us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$COMMIT_SHA'
+      - '--image=us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$_COMMIT_SHA'
       - '--region=us-central1'
       - '--platform=managed'
       - '--project=devops-engineering-lab-515310'
 
 images:
-  - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$COMMIT_SHA'
+  - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:$_COMMIT_SHA'
   - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:latest'
