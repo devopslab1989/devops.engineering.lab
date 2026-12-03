@@ -28,4 +28,3 @@ jobs:
             --config=cloudbuild.yaml \
             --project=devops-engineering-lab-515310 \
             --suppress-logs
-            
