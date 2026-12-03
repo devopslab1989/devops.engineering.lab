@@ -27,4 +27,4 @@ jobs:
           gcloud builds submit . \
             --config=cloudbuild.yaml \
             --project=devops-engineering-lab-515310
-            --substitutions=_COMMIT_SHA=${{ github.sha }}
+            
