@@ -70,7 +70,7 @@ resource "google_compute_backend_service" "default" {
   }
 }
 
-# URL map routing all requests to backend service .
+# URL map routing all requests to backend service.
 resource "google_compute_url_map" "default" {
   name            = "web-url-map"
   default_service = google_compute_backend_service.default.id
