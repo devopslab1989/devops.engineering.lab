@@ -24,3 +24,6 @@ steps:
 
 images:
   - 'us-central1-docker.pkg.dev/devops-engineering-lab-515310/devops-lab-repo/web:latest'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
