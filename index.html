@@ -33,15 +33,22 @@
     /* Dark-mode terminal theme */
     body {
       background-color: #070b12;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.09), transparent 38%),
-        radial-gradient(circle at 88% 16%, rgba(52, 211, 153, 0.08), transparent 40%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
       color: #e2e8f0;
       overflow-x: hidden;
       transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .bg-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(52, 211, 153, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
     .terminal-surface {
@@ -205,6 +212,8 @@
       background-color: rgba(245, 158, 11, 0.12) !important;
     }
 
+
+
     /* Blinking terminal cursor */
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
@@ -260,6 +269,7 @@
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+  <div class="bg-grid-overlay no-print" aria-hidden="true"></div>
 
   <!-- Top Terminal Command Bar & Navigation -->
   <header class="theme-header no-print sticky top-0 z-40 border-b border-slate-800/90 bg-[#070b12]/90 backdrop-blur-md">
@@ -327,11 +337,23 @@
         >
           education
         </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-about"
+          aria-controls="panel-about"
+          aria-selected="false"
+          data-tab="about"
+          onclick="selectTab('about')"
+          class="nav-tab theme-tab-idle min-h-[36px] rounded-lg border border-slate-700/90 bg-[#0d1420] px-3 py-1.5 text-slate-300 transition hover:border-cyan-400/60 hover:text-cyan-200"
+        >
+          about
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6 lg:px-8">
+  <main id="top" class="relative z-10 mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6 lg:px-8">
 
     <!-- TAB PANEL 1: OVERVIEW (HERO, SUMMARY, CONTACT & CAPABILITY SNAPSHOT) -->
     <div id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview" data-panel="overview" class="tab-panel space-y-4">
@@ -358,20 +380,7 @@
                     <span class="mt-1 text-[10px] text-slate-400">photo.jpg</span>
                   </div>
                 </div>
-                <div class="mt-1.5 flex items-center justify-between px-1 font-mono text-[10px]">
-                  <span class="flex items-center gap-1.5 text-emerald-400">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                    <span>bengaluru, ka</span>
-                  </span>
-                  <button
-                    type="button"
-                    onclick="openLocalPhotoPicker()"
-                    class="no-print text-cyan-300 underline decoration-cyan-500/40 underline-offset-2 transition hover:text-cyan-200"
-                    title="Swap or load a local image file while previewing offline"
-                  >
-                    swap photo
-                  </button>
-                </div>
+
               </div>
               <input
                 id="localPhotoInput"
@@ -587,10 +596,94 @@
         </div>
       </section>
     </div>
+
+    <!-- TAB PANEL 5: ABOUT THIS WEBSITE & ARCHITECTURE -->
+    <div id="panel-about" role="tabpanel" aria-labelledby="tab-btn-about" data-panel="about" class="tab-panel hidden space-y-6">
+      <section aria-labelledby="about-heading" class="terminal-surface print-card rounded-2xl border border-slate-800/95 p-6 shadow-xl sm:p-8">
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-800/90 pb-5 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-cyan-400">&gt; cat ./architecture-flow.md</p>
+            <h2 id="about-heading" class="mt-1 font-mono text-2xl font-bold text-white">About This Website</h2>
+          </div>
+          <span class="font-mono text-xs text-emerald-300">Direct GCP Build &amp; Cloud Run Deployment</span>
+        </div>
+
+        <p class="mt-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          This portfolio website is built as a dark-mode terminal interface served by an Nginx container on Google Cloud Run behind a Global External HTTPS Load Balancer with a Google-managed SSL certificate for <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">arindamsengupta.com</code>. Rather than running an automated CI/CD pipeline on every change, infrastructure is provisioned via Terraform and container images are built and deployed directly to GCP using <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">gcloud builds submit</code> and <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">gcloud run deploy</code>.
+        </p>
+
+        <!-- Architecture & Data Flow Diagram -->
+        <div class="mt-6 rounded-xl border border-slate-800 bg-[#070b12]/90 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <span class="text-cyan-300">[diagram] Direct-to-GCP Deployment &amp; HTTPS Request Flow</span>
+            <span class="text-slate-400">Project: devops-engineering-lab-515310 · Region: us-central1</span>
+          </div>
+          <div class="overflow-hidden rounded-lg border border-slate-800/90 bg-[#070b12]">
+            <img
+              id="archDiagramImg"
+              src="architecture-flow.png"
+              alt="Architecture and data flow diagram for deploying the Nginx portfolio website directly to GCP Cloud Run behind a Global HTTPS Load Balancer"
+              onerror="this.classList.add('hidden'); document.getElementById('archDiagramFallback')?.classList.remove('hidden');"
+              class="w-full h-auto object-contain"
+            />
+            <div id="archDiagramFallback" class="hidden p-5 font-mono text-xs text-slate-300">
+              <p class="text-amber-300">Place the generated diagram image file as <code class="text-cyan-300">architecture-flow.png</code> next to <code class="text-cyan-300">index.html</code> and copy it into Nginx (<code class="text-cyan-300">/usr/share/nginx/html/architecture-flow.png</code>) in your <code class="text-cyan-300">Dockerfile</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component-by-Component Explanation -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-cyan-300">1. Local Source &amp; Manual Build</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              <code class="font-mono text-slate-200">index.html</code>, <code class="font-mono text-slate-200">photo.jpg</code>, and <code class="font-mono text-slate-200">Dockerfile</code> (<code class="font-mono text-slate-200">nginx:alpine</code>) are packaged directly from the workstation via <code class="font-mono text-cyan-300">gcloud builds submit</code> without a Git push CI/CD trigger.
+            </p>
+          </article>
+
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-emerald-300">2. Artifact Registry (web:latest)</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              Cloud Build compiles the Nginx image containing the static portfolio markup and portrait asset and pushes <code class="font-mono text-slate-200">web:latest</code> to the <code class="font-mono text-slate-200">us-central1</code> Artifact Registry repository.
+            </p>
+          </article>
+
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-amber-300">3. Cloud Run (devops-lab-web)</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              Deployed directly with <code class="font-mono text-cyan-300">gcloud run deploy</code> in <code class="font-mono text-slate-200">us-central1</code>, running the Nginx container on demand and serving <code class="font-mono text-slate-200">index.html</code> and <code class="font-mono text-slate-200">photo.jpg</code>.
+            </p>
+          </article>
+
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-cyan-300">4. Global HTTPS Load Balancer</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              Accepts external HTTPS traffic on static IP <code class="font-mono text-slate-200">34.95.126.129</code> using the active Google-managed SSL certificate (<code class="font-mono text-slate-200">arindamsengupta-ssl-cert</code>) and routes requests to the Cloud Run backend.
+            </p>
+          </article>
+
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-emerald-300">5. DNS &amp; End-User Browser</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              GoDaddy <code class="font-mono text-slate-200">A</code> records point <code class="font-mono text-slate-200">arindamsengupta.com</code> to <code class="font-mono text-slate-200">34.95.126.129</code> so visitors load the site over encrypted HTTPS.
+            </p>
+          </article>
+
+          <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
+            <h3 class="font-mono text-sm font-bold text-amber-300">6. Terraform Infrastructure</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">
+              Managed via <code class="font-mono text-slate-200">main.tf</code>, <code class="font-mono text-slate-200">variables.tf</code>, <code class="font-mono text-slate-200">providers.tf</code>, and <code class="font-mono text-slate-200">output.tf</code> to provision the GCP networking, load balancing, SSL, and serverless resources.
+            </p>
+          </article>
+        </div>
+
+
+      </section>
+    </div>
   </main>
 
   <!-- FOOTER -->
-  <footer class="theme-footer no-print mt-12 border-t border-slate-800/90 bg-[#070b12]/95 py-6">
+  <footer class="theme-footer no-print relative z-10 mt-12 border-t border-slate-800/90 bg-[#070b12]/95 py-6">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 font-mono text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
       <p>Arindam Sengupta · Application Architect · Bengaluru, KA, 560067</p>
       <p>GCP Associate Cloud Engineer · 15+ Years IT Experience</p>
@@ -750,7 +843,7 @@
     // =========================================================================
     // 2. UI STATE & INTERACTION HELPERS
     // =========================================================================
-    const VALID_TABS = ['overview', 'skills', 'experience', 'education'];
+    const VALID_TABS = ['overview', 'skills', 'experience', 'education', 'about'];
     let activeTab = 'overview';
     let activeDomain = 'all';
     let selectedSkillName = null;
@@ -992,6 +1085,127 @@
         showBanner('Encountered an error rendering page sections.', 'warn');
       }
     });
+  </script>
+  <!-- Animated Background Particle Canvas -->
+  <canvas id="bgCanvas" class="no-print pointer-events-none fixed inset-0 z-[1]"></canvas>
+
+  <script>
+    (function initAnimatedBg() {
+      const canvas = document.getElementById('bgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let orbs = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      class AmbientOrb {
+        constructor(hue) {
+          this.hue = hue;
+          this.x = Math.random() * (window.innerWidth || 1200);
+          this.y = Math.random() * (window.innerHeight || 800);
+          this.vx = (Math.random() - 0.5) * 0.35;
+          this.vy = (Math.random() - 0.5) * 0.35;
+          this.radius = Math.random() * 160 + 140;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < -this.radius) this.x = width + this.radius;
+          if (this.x > width + this.radius) this.x = -this.radius;
+          if (this.y < -this.radius) this.y = height + this.radius;
+          if (this.y > height + this.radius) this.y = -this.radius;
+        }
+        draw() {
+          const grad = ctx.createRadialGradient(this.x, this.y, 10, this.x, this.y, this.radius);
+          if (this.hue === 'cyan') {
+            grad.addColorStop(0, 'rgba(34, 211, 238, 0.14)');
+            grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+          } else {
+            grad.addColorStop(0, 'rgba(52, 211, 153, 0.12)');
+            grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * (window.innerWidth || 1200);
+          this.y = Math.random() * (window.innerHeight || 800);
+          this.vx = (Math.random() - 0.5) * 0.65;
+          this.vy = (Math.random() - 0.5) * 0.65;
+          this.radius = Math.random() * 2.2 + 1.2;
+          this.isCyan = Math.random() > 0.35;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x <= 0 || this.x >= width) this.vx *= -1;
+          if (this.y <= 0 || this.y >= height) this.vy *= -1;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.isCyan ? 'rgba(103, 232, 249, 0.78)' : 'rgba(52, 211, 153, 0.75)';
+          ctx.fill();
+        }
+      }
+
+      resize();
+      orbs = [
+        new AmbientOrb('cyan'),
+        new AmbientOrb('emerald'),
+        new AmbientOrb('cyan')
+      ];
+
+      const count = Math.min(Math.max(Math.floor((width * height) / 16000), 28), 65);
+      particles = Array.from({ length: count }, () => new Particle());
+      window.addEventListener('resize', resize);
+
+      function connectParticles() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 155) {
+              const alpha = (1 - dist / 155) * 0.28;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        orbs.forEach((orb) => {
+          orb.update();
+          orb.draw();
+        });
+        connectParticles();
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
   </script>
 </body>
 </html>
