@@ -609,8 +609,7 @@
         </div>
 
         <p class="mt-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
-          This portfolio website is built as a dark-mode terminal interface served by an Nginx container on Google Cloud Run behind a Global External HTTPS Load Balancer with a Google-managed SSL certificate for <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">arindamsengupta.com</code>. Rather than running an automated CI/CD pipeline on every change, infrastructure is provisioned via Terraform and container images are built and deployed directly to GCP using <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">gcloud builds submit</code> and <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">gcloud run deploy</code>.
-        </p>
+          This portfolio website is built as a dark-mode terminal interface served by an Nginx container on Google Cloud Run behind a Global External HTTPS Load Balancer with a Google-managed SSL certificate for <code class="rounded bg-[#070b12] px-1.5 py-0.5 font-mono text-cyan-300">arindamsengupta.com</code>. Every push to the branch triggers an automated GitHub Actions CI/CD workflow that authenticates to GCP via Workload Identity Federation (WIF) to build the Nginx container, push it to Artifact Registry, and deploy the new revision to Cloud Run, while core cloud infrastructure is managed via Terraform.
 
         <!-- Architecture & Data Flow Diagram -->
         <div class="mt-6 rounded-xl border border-slate-800 bg-[#070b12]/90 p-4">
