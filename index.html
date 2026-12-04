@@ -635,9 +635,9 @@
         <!-- Component-by-Component Explanation -->
         <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article class="kpi-tile rounded-xl border border-slate-800/90 p-4">
-            <h3 class="font-mono text-sm font-bold text-cyan-300">1. Local Source &amp; Manual Build</h3>
+            <h3 class="font-mono text-sm font-bold text-cyan-300">1. GitHub Source &amp; Actions Trigger</h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-300">
-              <code class="font-mono text-slate-200">index.html</code>, <code class="font-mono text-slate-200">photo.jpg</code>, and <code class="font-mono text-slate-200">Dockerfile</code> (<code class="font-mono text-slate-200">nginx:alpine</code>) are packaged directly from the workstation via <code class="font-mono text-cyan-300">gcloud builds submit</code> without a Git push CI/CD trigger.
+              <code class="font-mono text-slate-200">index.html</code>, <code class="font-mono text-slate-200">photo.jpg</code>, <code class="font-mono text-slate-200">Dockerfile</code> (<code class="font-mono text-slate-200">nginx:alpine</code>), and workflow definitions in <code class="font-mono text-cyan-300">.github/workflows/</code> are pushed to the <code class="font-mono text-slate-200">main</code> branch, automatically triggering the GitHub Actions CI/CD pipeline.
             </p>
           </article>
 
